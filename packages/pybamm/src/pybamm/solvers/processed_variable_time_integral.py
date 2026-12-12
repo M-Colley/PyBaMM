@@ -193,7 +193,13 @@ class ProcessedVariableTimeIntegral:
             )
         elif isinstance(sum_node, pybamm.ExplicitTimeIntegral):
             if isinstance(sum_node.initial_condition, pybamm.Symbol):
-                initial_condition = sum_node.initial_condition.evaluate()
+                evaluated = sum_node.initial_condition.evaluate()
+                if isinstance(evaluated, np.ndarray):
+                    initial_condition = evaluated
+                elif isinstance(evaluated, float | np.number):
+                    initial_condition = float(evaluated)
+                else:
+                    raise TypeError("Sparse initial conditions are not supported")
             else:
                 initial_condition = sum_node.initial_condition
             return ProcessedVariableTimeIntegral(
