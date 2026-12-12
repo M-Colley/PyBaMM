@@ -272,8 +272,9 @@ class _NativeSegment:
         if time_integral is None or time_integral.post_sum_node is None:
             return None
         post_sum_node = time_integral.post_sum_node
-        # Its states are the integral's values
-        n_integral = time_integral.sum_node.evaluate_for_shape().shape[0]
+        # Its states are the integral's values; a scalar integral is stored as one
+        shape = np.shape(time_integral.sum_node.evaluate_for_shape())
+        n_integral = shape[0] if shape else 1
         return self.lowering.cached(
             ("post sum", name, post_sum_node.id),
             lambda: self.lowering.function(

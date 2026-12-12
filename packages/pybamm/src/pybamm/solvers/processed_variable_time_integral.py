@@ -177,7 +177,9 @@ class ProcessedVariableTimeIntegral:
         if sum_node == var:
             post_sum_node = None
         else:
-            sum_y_len = sum_node.evaluate_for_shape().shape[0]
+            shape = np.shape(sum_node.evaluate_for_shape())
+            # a scalar integral is stored as one state
+            sum_y_len = shape[0] if shape else 1
             post_sum_node = ProcessedVariableTimeIntegral.to_post_sum_expr(
                 var, sum_node, sum_y_len
             )
