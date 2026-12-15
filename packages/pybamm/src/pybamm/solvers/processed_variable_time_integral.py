@@ -196,10 +196,15 @@ class ProcessedVariableTimeIntegral:
                 evaluated = sum_node.initial_condition.evaluate()
                 if isinstance(evaluated, np.ndarray):
                     initial_condition = evaluated
-                elif isinstance(evaluated, float | np.number):
+                elif isinstance(evaluated, int | float | np.number) and not isinstance(
+                    evaluated, bool
+                ):
                     initial_condition = float(evaluated)
                 else:
-                    raise TypeError("Sparse initial conditions are not supported")
+                    raise TypeError(
+                        "Time-integral initial condition must be a number or array, "
+                        f"not {type(evaluated).__name__}"
+                    )
             else:
                 initial_condition = sum_node.initial_condition
             return ProcessedVariableTimeIntegral(
